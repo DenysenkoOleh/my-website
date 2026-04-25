@@ -1,0 +1,36 @@
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  margin-bottom: var(--sp-7);
+}
+
+.num {
+  color: var(--accent);
+  font-weight: var(--fw-medium);
+}
+
+.sep {
+  color: var(--tv-steel-1);
+}
+
+.name {
+  color: var(--fg-muted);
+}
+
+.hairline {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.ctx {
+  color: var(--fg-dim);
+  font-size: 10px;
+}
