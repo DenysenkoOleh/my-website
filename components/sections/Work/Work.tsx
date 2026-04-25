@@ -1,5 +1,6 @@
 import SectionLabel from '@/components/ui/SectionLabel'
 import WorkTile from './WorkTile'
+import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import type { WorkItem } from '@/lib/sanity'
 import styles from './Work.module.css'
 
@@ -20,10 +21,14 @@ export default function Work({ items }: WorkProps) {
           <span className="tv-accent">brag about</span>.
         </h2>
         <div className={styles.grid}>
-          {featured && <WorkTile item={featured} />}
+          <RevealOnScroll>
+            {featured && <WorkTile item={featured} />}
+          </RevealOnScroll>
           <div className={styles.stacked}>
-            {secondary.map((item) => (
-              <WorkTile key={item._id} item={item} />
+            {secondary.map((item, i) => (
+              <RevealOnScroll key={item._id} delay={0.15 + i * 0.1}>
+                <WorkTile item={item} />
+              </RevealOnScroll>
             ))}
           </div>
         </div>

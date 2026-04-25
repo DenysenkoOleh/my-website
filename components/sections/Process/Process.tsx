@@ -1,5 +1,6 @@
 import SectionLabel from '@/components/ui/SectionLabel'
 import RuneMedallion from '@/components/ui/RuneMedallion'
+import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import styles from './Process.module.css'
 
 const STEPS = [
@@ -20,12 +21,12 @@ export default function Process() {
         </h2>
         <div className={styles.ribbon}>
           {STEPS.map((step, i) => (
-            <div key={step.title} className={styles.step}>
+            <RevealOnScroll key={step.title} delay={i * 0.12} className={styles.step}>
               <RuneMedallion rune={step.rune} step={i + 1} active={step.active} />
               <div className={styles.title}>{step.title}</div>
               <p className={styles.desc}>{step.desc}</p>
               <span className={styles.pill}>{step.duration}</span>
-            </div>
+            </RevealOnScroll>
           ))}
         </div>
       </div>

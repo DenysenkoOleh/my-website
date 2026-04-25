@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
+import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import styles from './ContactCTA.module.css'
 
 interface FormState {
@@ -54,15 +55,17 @@ export default function ContactCTA() {
           </div>
         ) : (
           <>
-            <p className={styles.eyebrow}>Ready when you are</p>
-            <h2 id="contact-heading" className={styles.heading}>
-              Let&apos;s build something worth{' '}
-              <span className="tv-accent">sharing</span>.
-            </h2>
-            <p className={styles.lead}>
-              Tell us a little about your project. We&apos;ll reply within one business day
-              with a short plan or a direct line to a partner.
-            </p>
+            <RevealOnScroll>
+              <p className={styles.eyebrow}>Ready when you are</p>
+              <h2 id="contact-heading" className={styles.heading}>
+                Let&apos;s build something worth{' '}
+                <span className="tv-accent">sharing</span>.
+              </h2>
+              <p className={styles.lead}>
+                Tell us a little about your project. We&apos;ll reply within one business day
+                with a short plan or a direct line to a partner.
+              </p>
+            </RevealOnScroll>
 
             <form onSubmit={handleSubmit} className={styles.form} noValidate>
               <div className={styles.row}>

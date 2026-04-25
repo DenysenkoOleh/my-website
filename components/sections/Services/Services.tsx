@@ -1,5 +1,6 @@
 import SectionLabel from '@/components/ui/SectionLabel'
 import Card from '@/components/ui/Card'
+import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import styles from './Services.module.css'
 
 const SERVICES = [
@@ -47,8 +48,10 @@ export default function Services() {
           <span className="tv-accent">ship sharper</span>.
         </h2>
         <div className={styles.grid}>
-          {SERVICES.map((s) => (
-            <Card key={s.title} {...s} total={4} />
+          {SERVICES.map((s, i) => (
+            <RevealOnScroll key={s.title} delay={i * 0.1}>
+              <Card {...s} total={4} />
+            </RevealOnScroll>
           ))}
         </div>
       </div>
