@@ -3,34 +3,6 @@
    Dark-first. Near-black base, stark white, neon rune accent.
    ============================================================ */
 
-/* ---------- Webfonts ---------- */
-/* Space Grotesk + Inter are served locally (brand-supplied variable fonts).
-   JetBrains Mono falls back to Google Fonts until a local file is supplied. */
-@font-face {
-  font-family: 'Space Grotesk';
-  src: url('fonts/SpaceGrotesk-VariableFont_wght.ttf') format('truetype-variations'),
-       url('fonts/SpaceGrotesk-VariableFont_wght.ttf') format('truetype');
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('fonts/Inter-VariableFont_opsz_wght.ttf') format('truetype-variations'),
-       url('fonts/Inter-VariableFont_opsz_wght.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('fonts/Inter-Italic-VariableFont_opsz_wght.ttf') format('truetype-variations'),
-       url('fonts/Inter-Italic-VariableFont_opsz_wght.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
   /* ============================================================
