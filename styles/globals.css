@@ -64,3 +64,12 @@ body {
   margin: 0 auto;
   padding: 0 var(--sp-6);
 }
+
+/* First section sits below fixed nav */
+main > section:first-child {
+  scroll-margin-top: 64px;
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}

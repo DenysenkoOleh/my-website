@@ -1,0 +1,76 @@
+import Link from 'next/link'
+import Logo from '@/components/ui/Logo'
+import styles from './Footer.module.css'
+
+const SERVICES = ['Modern Redesigns', 'SEO-Engineered Dev', 'AI Chatbots', 'Brand & Identity']
+const COMPANY = ['About', 'Process', 'Journal', 'Work']
+
+export default function Footer() {
+  const year = new Date().getFullYear()
+
+  return (
+    <footer id="about" className={styles.footer} aria-label="Site footer">
+      <div className={styles.inner}>
+        <div className={styles.cols}>
+          <div>
+            <Logo variant="nav" />
+            <p className={styles.blurb}>
+              Bold. Premium. Futuristic. We forge websites that rank, convert, and stand the test.
+            </p>
+          </div>
+
+          <div>
+            <span className={styles.colLabel}>Services</span>
+            <ul className={styles.links}>
+              {SERVICES.map((s) => (
+                <li key={s}>
+                  <Link href="#services" className={styles.link}>{s}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <span className={styles.colLabel}>Company</span>
+            <ul className={styles.links}>
+              {COMPANY.map((c) => (
+                <li key={c}>
+                  <Link href={`#${c.toLowerCase()}`} className={styles.link}>{c}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <span className={styles.colLabel}>Contact</span>
+            <ul className={styles.links}>
+              <li>
+                <a href="mailto:oleh@thetechnovikings.com" className={styles.link}>
+                  oleh@thetechnovikings.com
+                </a>
+              </li>
+              <li><span className={styles.link}>Canada</span></li>
+              <li>
+                <Link href="#contact" className={styles.link}>Start a project</Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className={styles.divider} />
+
+        <div className={styles.bottom}>
+          <span className={styles.copy}>© {year} Techno Vikings Inc.</span>
+          <span className={styles.tagline}>
+            <span aria-hidden="true">ᛉ</span> Forge · Ship · Rank
+          </span>
+          <span className={styles.legal}>
+            <Link href="/privacy">Privacy</Link>
+            {' · '}
+            <Link href="/terms">Terms</Link>
+          </span>
+        </div>
+      </div>
+    </footer>
+  )
+}
