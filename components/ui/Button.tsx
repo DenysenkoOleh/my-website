@@ -16,8 +16,8 @@ type ButtonAsLink = BaseProps & Omit<React.AnchorHTMLAttributes<HTMLAnchorElemen
 
 type ButtonProps = ButtonAsButton | ButtonAsLink
 
-const Button = forwardRef<HTMLButtonElement, ButtonAsButton>(
-  ({ variant = 'primary', href, arrow = true, children, className = '', ...props }: ButtonProps, ref) => {
+const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ variant = 'primary', href, arrow = true, children, className = '', ...props }, ref) => {
     const cls = [styles.btn, styles[variant as Variant], className].filter(Boolean).join(' ')
 
     const content = (
