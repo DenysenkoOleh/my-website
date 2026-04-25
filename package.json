@@ -11,6 +11,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@portabletext/react": "^6.0.3",
     "@sanity/vision": "^5.22.0",
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.11.0",
