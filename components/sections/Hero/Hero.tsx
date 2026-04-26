@@ -3,9 +3,9 @@ import styles from './Hero.module.css'
 
 const TRUST = [
   { num: '16 yr', sub: 'Combined craft' },
-  { num: '4', sub: 'Sites delivered' },
+  { num: 'Boutique', sub: 'Studio practice' },
   { num: 'Next.js', sub: 'App Router stack' },
-  { num: 'Canada', sub: 'Registered business' },
+  { num: 'Vernon, BC', sub: 'Canada' },
 ]
 
 export default function Hero() {

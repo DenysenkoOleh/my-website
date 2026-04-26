@@ -100,14 +100,13 @@ export default function ContactCTA() {
               </div>
 
               <div className={styles.field}>
-                <label htmlFor="brief" className={styles.label}>03 · Brief</label>
+                <label htmlFor="brief" className={styles.label}>03 · Brief <span style={{ color: 'var(--fg-dim)', fontWeight: 400 }}>(optional)</span></label>
                 <textarea
                   id="brief"
                   name="brief"
                   className={styles.textarea}
                   value={form.brief}
                   onChange={handleChange}
-                  required
                   placeholder="Tell us about your project — what it is, where it lives, what needs to change."
                 />
               </div>

@@ -12,8 +12,8 @@ export async function POST(req: NextRequest) {
 
   const { name, email, brief } = body as { name?: string; email?: string; brief?: string }
 
-  if (!name?.trim() || !email?.trim() || !brief?.trim()) {
-    return NextResponse.json({ error: 'Missing required fields: name, email, brief' }, { status: 400 })
+  if (!name?.trim() || !email?.trim()) {
+    return NextResponse.json({ error: 'Missing required fields: name, email' }, { status: 400 })
   }
 
   await resend.emails.send({

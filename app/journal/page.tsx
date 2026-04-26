@@ -8,6 +8,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Journal — Techno Vikings',
   description: 'Thoughts on web performance, SEO, and the craft of building for the web.',
+  alternates: { canonical: 'https://thetechnovikings.com/journal' },
 }
 
 export default async function JournalPage() {

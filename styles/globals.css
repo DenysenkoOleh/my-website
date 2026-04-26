@@ -1,5 +1,4 @@
 @import './colors_and_type.css';
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 /* Override font-family vars with next/font scoped names.
    --font-space-grotesk and --font-inter are injected by next/font
@@ -47,6 +46,7 @@ body {
 
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

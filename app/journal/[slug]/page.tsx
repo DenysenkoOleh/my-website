@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${post.title} — Techno Vikings`,
     description: post.excerpt,
+    alternates: { canonical: `https://thetechnovikings.com/journal/${params.slug}` },
   }
 }
 
