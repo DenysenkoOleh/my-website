@@ -8,7 +8,7 @@ import type { Metadata } from 'next'
 export const revalidate = 60
 
 interface PageProps {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams() {
@@ -17,17 +17,19 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const post = await getJournalPost(params.slug)
+  const { slug } = await params
+  const post = await getJournalPost(slug)
   if (!post) return {}
   return {
     title: `${post.title} — Techno Vikings`,
     description: post.excerpt,
-    alternates: { canonical: `https://thetechnovikings.com/journal/${params.slug}` },
+    alternates: { canonical: `https://thetechnovikings.com/journal/${slug}` },
   }
 }
 
 export default async function JournalPostPage({ params }: PageProps) {
-  const post = await getJournalPost(params.slug)
+  const { slug } = await params
+  const post = await getJournalPost(slug)
   if (!post) notFound()
 
   return (

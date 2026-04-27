@@ -20,36 +20,59 @@ export default function TechnoVikingIntro() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ opacity: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: 'easeInOut' }}
+          transition={{ duration: 0.3, ease: 'easeInOut' }}
           onClick={() => setVisible(false)}
           style={{
             position: 'fixed',
             inset: 0,
-            background: '#000',
+            background: '#0A0A0B',
             zIndex: 99999,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '16px',
+            gap: '20px',
             cursor: 'pointer',
+            backgroundImage: `
+              linear-gradient(rgba(124,255,178,0.03) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(124,255,178,0.03) 1px, transparent 1px)
+            `,
+            backgroundSize: '40px 40px',
           }}
           aria-hidden="true"
         >
+          <span style={{
+            fontFamily: 'monospace',
+            fontSize: '11px',
+            letterSpacing: '0.25em',
+            textTransform: 'uppercase',
+            color: 'rgba(124,255,178,0.5)',
+            marginBottom: '4px',
+          }}>
+            TV · 2026 / R.07 · LOADING
+          </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/techno-viking.gif"
             alt=""
-            style={{ maxHeight: '70vh', maxWidth: '90vw', objectFit: 'contain' }}
+            style={{
+              maxHeight: '65vh',
+              maxWidth: '85vw',
+              objectFit: 'contain',
+              borderRadius: '4px',
+              boxShadow: '0 0 60px rgba(124,255,178,0.15), 0 0 120px rgba(124,255,178,0.05)',
+            }}
           />
           <span style={{
-            fontFamily: 'var(--font-mono, monospace)',
+            fontFamily: 'monospace',
             fontSize: '13px',
-            letterSpacing: '0.2em',
+            letterSpacing: '0.22em',
             textTransform: 'uppercase',
-            color: 'var(--accent, #7CFFB2)',
+            color: '#7CFFB2',
+            textShadow: '0 0 20px rgba(124,255,178,0.6)',
           }}>
             ᛉ TECHNO VIKINGS
           </span>
