@@ -52,10 +52,16 @@
 
 .medallion:hover .rune {
   color: var(--accent);
-  animation: runeRotate 10s ease-in-out forwards;
+  animation: runeRotate 10s ease-in-out infinite;
 }
 
 @keyframes runeRotate {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medallion:hover .rune {
+    animation: none;
+  }
 }
