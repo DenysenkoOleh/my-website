@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { spaceGrotesk, inter, jetbrainsMono } from '@/lib/fonts'
 import '@/styles/globals.css'
-import Cursor from '@/components/ui/Cursor'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -124,7 +123,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <Cursor />
         {children}
       </body>
     </html>
