@@ -8,35 +8,49 @@ export default function Cursor() {
   const [hovered, setHovered] = useState(false)
   const [onCard, setOnCard] = useState(false)
   const pos = useRef({ x: -100, y: -100 })
+  const dotPos = useRef({ x: -100, y: -100 })
   const trailPos = useRef({ x: -100, y: -100 })
   const raf = useRef<number>(0)
+  const hoveredRef = useRef(false)
+  const onCardRef = useRef(false)
 
   useEffect(() => {
-    // Only activate on non-touch devices
     if (window.matchMedia('(pointer: coarse)').matches) return
 
     document.documentElement.classList.add('js-cursor')
+    let alive = true
 
     const onMove = (e: MouseEvent) => {
       pos.current = { x: e.clientX, y: e.clientY }
 
       const target = e.target as Element
-      const isInteractive = target.closest('a, button, [data-cursor="pointer"]')
-      const isCard = target.closest('.card, [data-cursor="card"]')
-      setHovered(!!isInteractive)
-      setOnCard(!!isCard)
+      const isInteractive = !!target.closest('a, button, [data-cursor="pointer"]')
+      const isCard = !!target.closest('.card, [data-cursor="card"]')
+
+      if (isInteractive !== hoveredRef.current) {
+        hoveredRef.current = isInteractive
+        setHovered(isInteractive)
+      }
+      if (isCard !== onCardRef.current) {
+        onCardRef.current = isCard
+        setOnCard(isCard)
+      }
     }
 
     window.addEventListener('mousemove', onMove)
 
     const loop = () => {
+      if (!alive) return
+
       const dot = dotRef.current
       const trail = trailRef.current
       if (dot && trail) {
+        dotPos.current.x += (pos.current.x - dotPos.current.x) * 0.15
+        dotPos.current.y += (pos.current.y - dotPos.current.y) * 0.15
         trailPos.current.x += (pos.current.x - trailPos.current.x) * 0.08
         trailPos.current.y += (pos.current.y - trailPos.current.y) * 0.08
 
-        dot.style.transform = `translate(${pos.current.x - 4}px, ${pos.current.y - 4}px)`
+        dot.style.transform = `translate(${dotPos.current.x - 4}px, ${dotPos.current.y - 4}px)`
         trail.style.transform = `translate(${trailPos.current.x - 2}px, ${trailPos.current.y - 2}px)`
       }
       raf.current = requestAnimationFrame(loop)
@@ -44,6 +58,7 @@ export default function Cursor() {
     raf.current = requestAnimationFrame(loop)
 
     return () => {
+      alive = false
       window.removeEventListener('mousemove', onMove)
       cancelAnimationFrame(raf.current)
       document.documentElement.classList.remove('js-cursor')
