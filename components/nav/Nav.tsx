@@ -32,7 +32,6 @@ export default function Nav() {
     <>
       <motion.header
         className={[styles.nav, scrolled ? styles.scrolled : ''].join(' ')}
-        role="banner"
         initial={{ y: '-100%', opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -68,8 +67,8 @@ export default function Nav() {
         {menuOpen && (
           <motion.div
             className={styles.mobileMenu}
-            role="dialog"
-            aria-modal="true"
+            role="navigation"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -94,7 +93,7 @@ export default function Nav() {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3, delay: NAV_LINKS.length * 0.05, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Button href="#contact" variant="primary" arrow onClick={closeMenu}>
+              <Button href="#contact" variant="primary" arrow hoverText="Let's talk" onClick={closeMenu}>
                 Start a project
               </Button>
             </motion.div>
