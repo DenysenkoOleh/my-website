@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
@@ -51,7 +52,14 @@ export default function ContactCTA() {
             <p className={styles.successEyebrow}>Signal received</p>
             <p className={styles.successHeading}>
               We&apos;ll be in touch inside 1 business day, {submittedName}.{' '}
-              <span aria-hidden="true">ᛉ</span>
+              <motion.span
+                aria-hidden="true"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 1.2, ease: 'easeInOut' }}
+                style={{ display: 'inline-block' }}
+              >
+                ᛉ
+              </motion.span>
             </p>
           </div>
         ) : (
