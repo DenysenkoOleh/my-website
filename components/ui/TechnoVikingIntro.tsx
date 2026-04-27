@@ -62,8 +62,10 @@ export default function TechnoVikingIntro() {
               maxHeight: '65vh',
               maxWidth: '85vw',
               objectFit: 'contain',
-              borderRadius: '4px',
-              boxShadow: '0 0 60px rgba(124,255,178,0.15), 0 0 120px rgba(124,255,178,0.05)',
+              /* grayscale → invert (white bg becomes black) → green tint */
+              filter: 'grayscale(1) invert(1) contrast(1.4) sepia(1) hue-rotate(100deg) saturate(12) brightness(1.1)',
+              /* screen blend: black pixels become transparent on dark background */
+              mixBlendMode: 'screen',
             }}
           />
           <span style={{
