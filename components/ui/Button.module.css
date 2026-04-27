@@ -12,11 +12,67 @@
   text-decoration: none;
   line-height: 1;
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
   transition:
     background var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out);
+}
+
+/* Sweep hover pseudo-element */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  opacity: 0.12;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  transform: scaleX(1);
+}
+
+/* Label swap layout */
+.inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.defaultLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hoverLabel {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.hasHover:hover .defaultLabel {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.hasHover:hover .hoverLabel {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .arrow {
