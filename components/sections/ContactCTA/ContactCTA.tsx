@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
@@ -15,6 +15,7 @@ interface FormState {
 }
 
 export default function ContactCTA() {
+  const prefersReduced = useReducedMotion()
   const [form, setForm] = useState<FormState>({ name: '', email: '', brief: '' })
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [submittedName, setSubmittedName] = useState('')
@@ -54,7 +55,8 @@ export default function ContactCTA() {
               We&apos;ll be in touch inside 1 business day, {submittedName}.{' '}
               <motion.span
                 aria-hidden="true"
-                animate={{ rotate: 360 }}
+                initial={{ rotate: 0 }}
+                animate={prefersReduced ? { rotate: 0 } : { rotate: 360 }}
                 transition={{ duration: 1.2, ease: 'easeInOut' }}
                 style={{ display: 'inline-block' }}
               >
