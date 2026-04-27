@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
 import Logo from '@/components/ui/Logo'
 import Button from '@/components/ui/Button'
 import styles from './Nav.module.css'
@@ -29,7 +30,13 @@ export default function Nav() {
 
   return (
     <>
-      <header className={[styles.nav, scrolled ? styles.scrolled : ''].join(' ')} role="banner">
+      <motion.header
+        className={[styles.nav, scrolled ? styles.scrolled : ''].join(' ')}
+        role="banner"
+        initial={{ y: '-100%', opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      >
         <Logo variant="nav" />
 
         <nav aria-label="Main navigation">
@@ -43,7 +50,9 @@ export default function Nav() {
         </nav>
 
         <div className={styles.right}>
-          <Button href="#contact" variant="primary" arrow>Start a project</Button>
+          <Button href="#contact" variant="primary" arrow hoverText="Let's talk">
+            Start a project
+          </Button>
           <button
             className={styles.menuBtn}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -53,19 +62,45 @@ export default function Nav() {
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
-      </header>
+      </motion.header>
 
-      {/* Mobile overlay */}
-      <div className={[styles.mobileMenu, menuOpen ? styles.open : ''].join(' ')} role="dialog" aria-modal="true">
-        {NAV_LINKS.map(({ label, href }) => (
-          <Link key={label} href={href} className={styles.mobileLink} onClick={closeMenu}>
-            {label}
-          </Link>
-        ))}
-        <Button href="#contact" variant="primary" arrow onClick={closeMenu}>
-          Start a project
-        </Button>
-      </div>
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className={styles.mobileMenu}
+            role="dialog"
+            aria-modal="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            {NAV_LINKS.map(({ label, href }, i) => (
+              <motion.div
+                key={label}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Link href={href} className={styles.mobileLink} onClick={closeMenu}>
+                  {label}
+                </Link>
+              </motion.div>
+            ))}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.3, delay: NAV_LINKS.length * 0.05, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Button href="#contact" variant="primary" arrow onClick={closeMenu}>
+                Start a project
+              </Button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }
