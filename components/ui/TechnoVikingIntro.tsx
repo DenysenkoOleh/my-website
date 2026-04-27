@@ -62,9 +62,9 @@ export default function TechnoVikingIntro() {
               maxHeight: '65vh',
               maxWidth: '85vw',
               objectFit: 'contain',
-              /* grayscale → invert (white bg becomes black) → green tint */
-              filter: 'grayscale(1) invert(1) contrast(1.4) sepia(1) hue-rotate(100deg) saturate(12) brightness(1.1)',
-              /* screen blend: black pixels become transparent on dark background */
+              /* grayscale → high contrast → invert (white bg → black) → subtle green tint */
+              filter: 'grayscale(1) contrast(2) invert(1) sepia(1) hue-rotate(100deg) saturate(3) brightness(1.3)',
+              /* screen: now-black background becomes transparent, figure stays bright */
               mixBlendMode: 'screen',
             }}
           />
