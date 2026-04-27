@@ -65,7 +65,7 @@ export default function ServicePage({
           <h2 id="deliverables-heading" className={styles.sectionHeading}>
             Everything included, nothing bolted on.
           </h2>
-          <ul className={styles.deliverables}>
+          <ul className={styles.deliverables} role="list">
             {deliverables.map((d) => (
               <li key={d} className={styles.deliverable}>
                 <Check size={18} className={styles.checkIcon} aria-hidden="true" />
@@ -82,13 +82,13 @@ export default function ServicePage({
           <h2 id="process-heading" className={styles.sectionHeading}>
             A clear path from kick-off to launch.
           </h2>
-          <ol className={styles.steps}>
+          <ol className={styles.steps} role="list">
             {steps.map((step) => (
               <li key={step.title} className={styles.step}>
                 <span className={styles.stepNum}>{step.label}</span>
                 <div className={styles.stepContent}>
                   <span className={styles.stepTitle}>{step.title}</span>
-                  {step.desc}
+                  <p style={{ margin: 0 }}>{step.desc}</p>
                 </div>
               </li>
             ))}
