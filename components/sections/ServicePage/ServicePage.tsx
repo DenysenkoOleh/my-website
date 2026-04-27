@@ -88,7 +88,7 @@ export default function ServicePage({
                 <span className={styles.stepNum}>{step.label}</span>
                 <div className={styles.stepContent}>
                   <span className={styles.stepTitle}>{step.title}</span>
-                  <p style={{ margin: 0 }}>{step.desc}</p>
+                  <p {className={styles.stepDesc}>{step.desc}</p>
                 </div>
               </li>
             ))}
