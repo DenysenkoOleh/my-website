@@ -1,0 +1,280 @@
+/* ============================================================
+   TECHNO VIKINGS — Foundation tokens
+   Dark-first. Near-black base, stark white, neon rune accent.
+   ============================================================ */
+
+
+:root {
+  /* ============================================================
+     COLOR — Neutrals (the foundation; 90% of the surface area)
+     ============================================================ */
+  --tv-black:        #000000;         /* pure black — deep surfaces, void */
+  --tv-ink:          #0A0A0B;         /* app background */
+  --tv-ink-2:        #111114;         /* raised surface */
+  --tv-ink-3:        #17171C;         /* card, modal */
+  --tv-ink-4:        #1E1E25;         /* hover surface */
+  --tv-steel-1:      #2A2A33;         /* divider / heavy border */
+  --tv-steel-2:      #3A3A45;         /* subtle border */
+  --tv-steel-3:      #5C5C6B;         /* disabled text / faint icon */
+  --tv-fog:          #8A8A96;         /* secondary text */
+  --tv-mist:         #BEBEC8;         /* tertiary bright */
+  --tv-bone:         #E8E8EC;         /* high-contrast text on dark */
+  --tv-white:        #FFFFFF;         /* pure white — primary text, logo */
+
+  /* ============================================================
+     COLOR — Accents (used sparingly, for energy and wayfinding)
+     ============================================================ */
+  /* Rune Glow — primary accent. Electric cyan with a green lean.
+     Reads clearly on black; evokes runic inscription + HUD. */
+  --tv-rune:         #7CFFB2;         /* primary accent (WCAG AA on ink for large text) */
+  --tv-rune-bright:  #A8FFCC;         /* hover / focus emphasis */
+  --tv-rune-dim:     #3BA877;         /* pressed / secondary use */
+  --tv-rune-glow:    rgba(124,255,178,0.35);  /* ambient glow */
+  --tv-rune-wash:    rgba(124,255,178,0.08);  /* faint fill */
+
+  /* Ember — warm secondary accent. Norse fire. Use very sparingly. */
+  --tv-ember:        #FF7A3D;
+  --tv-ember-dim:    #B8532A;
+  --tv-ember-glow:   rgba(255,122,61,0.28);
+
+  /* Electric — cold secondary accent. Use for info/links when rune is busy. */
+  --tv-electric:     #6BC8FF;
+  --tv-electric-dim: #3E86B2;
+
+  /* ============================================================
+     COLOR — Semantic
+     ============================================================ */
+  --tv-success:      #7CFFB2;         /* same as rune — success IS the brand */
+  --tv-warning:      #FFC857;
+  --tv-danger:       #FF4D5E;
+  --tv-info:         #6BC8FF;
+
+  /* ============================================================
+     COLOR — Semantic surface roles (what components should reference)
+     ============================================================ */
+  --bg:              var(--tv-ink);
+  --bg-raised:       var(--tv-ink-2);
+  --bg-card:         var(--tv-ink-3);
+  --bg-hover:        var(--tv-ink-4);
+  --bg-overlay:      rgba(0,0,0,0.72);
+
+  --fg:              var(--tv-white);       /* primary text */
+  --fg-muted:        var(--tv-mist);        /* secondary text */
+  --fg-dim:          var(--tv-fog);         /* tertiary text */
+  --fg-faint:        var(--tv-steel-3);     /* disabled / captions */
+  --fg-inverse:      var(--tv-black);       /* text on light CTAs */
+
+  --border:          var(--tv-steel-2);     /* default border */
+  --border-strong:   var(--tv-steel-1);     /* divider */
+  --border-faint:    rgba(255,255,255,0.06);
+  --border-accent:   var(--tv-rune);
+
+  --accent:          var(--tv-rune);
+  --accent-hover:    var(--tv-rune-bright);
+  --accent-press:    var(--tv-rune-dim);
+  --accent-glow:     var(--tv-rune-glow);
+  --accent-wash:     var(--tv-rune-wash);
+
+  /* ============================================================
+     TYPE — Families
+     ============================================================ */
+  --font-display:  'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:     'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:     'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* ============================================================
+     TYPE — Scale (fluid-ish; rem-based)
+     ============================================================ */
+  --fs-xs:     11px;
+  --fs-sm:     13px;
+  --fs-base:   15px;
+  --fs-md:     17px;
+  --fs-lg:     20px;
+  --fs-xl:     24px;
+  --fs-2xl:    32px;
+  --fs-3xl:    44px;
+  --fs-4xl:    60px;
+  --fs-5xl:    84px;
+  --fs-6xl:   120px;
+
+  --lh-tight:   1.02;
+  --lh-snug:    1.15;
+  --lh-normal:  1.45;
+  --lh-loose:   1.65;
+
+  --tracking-tightest: -0.04em;
+  --tracking-tight:    -0.02em;
+  --tracking-normal:    0em;
+  --tracking-wide:      0.04em;
+  --tracking-widest:    0.18em;   /* eyebrow / label uppercase */
+
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semi:     600;
+  --fw-bold:     700;
+
+  /* ============================================================
+     SPACING — 4px base, exponential-ish
+     ============================================================ */
+  --sp-0:   0;
+  --sp-1:   2px;
+  --sp-2:   4px;
+  --sp-3:   8px;
+  --sp-4:   12px;
+  --sp-5:   16px;
+  --sp-6:   24px;
+  --sp-7:   32px;
+  --sp-8:   48px;
+  --sp-9:   64px;
+  --sp-10:  96px;
+  --sp-11: 128px;
+  --sp-12: 192px;
+
+  /* ============================================================
+     RADIUS — Sharp. We are not pillowy.
+     ============================================================ */
+  --r-none:  0;
+  --r-xs:    2px;    /* buttons, chips */
+  --r-sm:    4px;    /* inputs, small cards */
+  --r-md:    6px;    /* standard cards */
+  --r-lg:   10px;    /* modals, large surfaces */
+  --r-pill: 999px;   /* badges, status */
+
+  /* ============================================================
+     SHADOWS & GLOWS — light use. Glow = brand feature.
+     ============================================================ */
+  --shadow-sm:   0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-inset: inset 0 1px 0 rgba(255,255,255,0.04);
+
+  --glow-rune-sm:  0 0 12px rgba(124,255,178,0.35);
+  --glow-rune-md:  0 0 24px rgba(124,255,178,0.45), 0 0 2px rgba(124,255,178,0.8);
+  --glow-rune-lg:  0 0 48px rgba(124,255,178,0.35), 0 0 12px rgba(124,255,178,0.55);
+  --glow-ember:    0 0 24px rgba(255,122,61,0.45);
+
+  /* ============================================================
+     MOTION
+     ============================================================ */
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);    /* quick entrance */
+  --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);    /* transitions */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-instant: 80ms;
+  --dur-fast:   160ms;
+  --dur-base:   260ms;
+  --dur-slow:   480ms;
+  --dur-epic:   800ms;   /* hero reveal */
+
+  /* ============================================================
+     LAYOUT
+     ============================================================ */
+  --container:     1280px;
+  --container-wide: 1440px;
+  --grid-gutter:   24px;
+
+  /* Grid overlay — a subtle backdrop motif */
+  --grid-line: rgba(255,255,255,0.035);
+}
+
+/* ============================================================
+   SEMANTIC ELEMENT STYLES (h1, p, code, etc.)
+   ============================================================ */
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--fg);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-tight);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--fs-5xl);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-tightest);
+}
+h2 {
+  font-size: var(--fs-3xl);
+  letter-spacing: var(--tracking-tight);
+}
+h3 {
+  font-size: var(--fs-2xl);
+}
+h4 {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semi);
+}
+h5 {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semi);
+}
+h6 {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+p {
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--fg-muted);
+  margin: 0;
+}
+
+.tv-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: var(--fw-medium);
+}
+
+.tv-display {
+  font-family: var(--font-display);
+  font-size: var(--fs-6xl);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: var(--fw-medium);
+}
+
+.tv-lead {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-normal);
+  color: var(--fg-muted);
+  max-width: 62ch;
+}
+
+code, kbd, .tv-mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover {
+  color: var(--accent-hover);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--fg-inverse);
+}

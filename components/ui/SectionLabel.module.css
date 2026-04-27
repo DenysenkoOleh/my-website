@@ -1,0 +1,33 @@
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  margin-bottom: var(--sp-5);
+}
+
+.num {
+  color: var(--accent);
+  font-weight: var(--fw-medium);
+}
+
+.sep {
+  color: var(--tv-steel-1);
+}
+
+.name {
+  color: var(--fg-muted);
+}
+
+.hairlineSvg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ctx {
+  color: var(--fg-dim);
+  font-size: 10px;
+}

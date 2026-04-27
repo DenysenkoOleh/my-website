@@ -1,0 +1,67 @@
+.medallion {
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--tv-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(124, 255, 178, 0.2), var(--glow-rune-md);
+}
+
+.rune {
+  font-size: 36px;
+  color: var(--fg-dim);
+  line-height: 1;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.active .rune {
+  color: var(--accent);
+}
+
+.step {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  color: var(--fg-dim);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.active .step {
+  color: var(--accent);
+}
+
+.medallion:hover {
+  box-shadow: 0 0 20px rgba(124, 255, 178, 0.35), inset 0 0 12px rgba(124, 255, 178, 0.1);
+  border-color: var(--accent);
+}
+
+.medallion:hover .rune {
+  color: var(--accent);
+  animation: runeRotate 10s ease-in-out infinite;
+}
+
+@keyframes runeRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medallion:hover .rune {
+    animation: none;
+  }
+}

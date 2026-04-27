@@ -1,0 +1,121 @@
+.card {
+  background: var(--tv-ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+  cursor: pointer;
+}
+
+/* Radial green wash appears top-right on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle at top right, rgba(124, 255, 178, 0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+  border-radius: var(--r-sm);
+  pointer-events: none;
+}
+
+.card:hover {
+  border-color: var(--tv-rune-glow);
+  box-shadow: 0 0 24px rgba(124, 255, 178, 0.07);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover .arrow {
+  transform: translateX(3px) translateY(-3px);
+}
+
+.rune {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 32px;
+  opacity: 0.22;
+  color: var(--accent);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--accent);
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: var(--sp-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  color: var(--fg);
+  margin-bottom: var(--sp-3);
+  line-height: var(--lh-snug);
+}
+
+.desc {
+  font-size: var(--fs-sm);
+  color: var(--fg-dim);
+  line-height: var(--lh-normal);
+  margin-bottom: var(--sp-5);
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--fg-muted);
+  background: var(--accent-wash);
+  border-radius: var(--r-pill);
+  padding: 3px 9px;
+}
+
+.footer {
+  border-top: 1px solid var(--border-faint);
+  padding-top: var(--sp-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.explore {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.arrow {
+  font-size: var(--fs-sm);
+  color: var(--accent);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
