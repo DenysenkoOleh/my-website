@@ -19,6 +19,11 @@ export default function SplitHeading({
 }: SplitHeadingProps) {
   const prefersReduced = useReducedMotion()
   const words = children.split(' ')
+  const normalizedAccentWords = accentWords.map(w => w.replace(/[.,]/g, ''))
+
+  if (typeof children !== 'string') {
+    return <Tag id={id} className={className}>{children as React.ReactNode}</Tag>
+  }
 
   if (prefersReduced) {
     return (
@@ -26,8 +31,8 @@ export default function SplitHeading({
         {words.map((word, i) => (
           <span
             key={i}
-            style={{ display: 'inline-block', marginRight: '0.25em' }}
-            className={accentWords.map(w => w.replace(/[.,]/g, '')).includes(word.replace(/[.,]/g, '')) ? 'tv-accent' : undefined}
+            style={{ display: 'inline-block', marginRight: i < words.length - 1 ? '0.25em' : undefined }}
+            className={normalizedAccentWords.includes(word.replace(/[.,]/g, '')) ? 'tv-accent' : undefined}
           >
             {word}
           </span>
@@ -41,8 +46,8 @@ export default function SplitHeading({
       {words.map((word, i) => (
         <motion.span
           key={i}
-          style={{ display: 'inline-block', marginRight: '0.25em' }}
-          className={accentWords.map(w => w.replace(/[.,]/g, '')).includes(word.replace(/[.,]/g, '')) ? 'tv-accent' : undefined}
+          style={{ display: 'inline-block', marginRight: i < words.length - 1 ? '0.25em' : undefined }}
+          className={normalizedAccentWords.includes(word.replace(/[.,]/g, '')) ? 'tv-accent' : undefined}
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
