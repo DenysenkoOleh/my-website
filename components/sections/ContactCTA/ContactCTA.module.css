@@ -21,7 +21,7 @@
 
 .inner {
   position: relative;
-  max-width: 680px;
+  max-width: var(--container);
   margin: 0 auto;
 }
 

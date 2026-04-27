@@ -38,33 +38,29 @@ const TRUST = [
 
 export default function HeroTrustBar() {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true })
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const prefersReduced = useReducedMotion()
 
   return (
     <div ref={ref} className={styles.trustBar} role="list" aria-label="Key credentials">
-      {TRUST.map((item) => (
-        <div key={item.sub} className={styles.trustCell} role="listitem">
+      {TRUST.map((item, i) => (
+        <motion.div
+          key={item.sub}
+          className={styles.trustCell}
+          role="listitem"
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
+        >
           <div className={styles.trustNum}>
             {item.isCount && 'numericValue' in item ? (
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={inView ? { opacity: 1 } : {}}
-                transition={{ duration: 0.3 }}
-              >
-                <CountUp to={item.numericValue as number} />{item.suffix}
-              </motion.span>
+              <CountUp to={item.numericValue as number} />
             ) : (
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={inView ? { opacity: 1 } : {}}
-                transition={{ duration: 0.5, delay: 0.3 }}
-              >
-                {'display' in item ? item.display : ''}
-              </motion.span>
-            )}
+              <span>{'display' in item ? item.display : ''}</span>
+            )}{item.isCount && 'suffix' in item ? item.suffix : ''}
           </div>
           <div className={styles.trustSub}>{item.sub}</div>
-        </div>
+        </motion.div>
       ))}
     </div>
   )
