@@ -94,6 +94,28 @@
   color: var(--fg-muted);
 }
 
+.runeDivider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: 0 var(--sp-6);
+  margin-bottom: 0;
+}
+
+.runeDividerLine {
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.runeDividerGlyph {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  color: var(--accent);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
 @media (max-width: 767px) {
   .cols {
     grid-template-columns: 1fr 1fr;

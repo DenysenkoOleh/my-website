@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Logo from '@/components/ui/Logo'
+import FooterRune from '@/components/ui/FooterRune'
 import styles from './Footer.module.css'
 
 const SERVICES = ['Modern Redesigns', 'SEO-Engineered Dev', 'AI Chatbots', 'Brand & Identity']
@@ -10,6 +11,11 @@ export default function Footer() {
 
   return (
     <footer id="about" className={styles.footer} aria-label="Site footer">
+      <div className={styles.runeDivider} aria-hidden="true">
+        <span className={styles.runeDividerLine} />
+        <span className={styles.runeDividerGlyph}>ᛉ</span>
+        <span className={styles.runeDividerLine} />
+      </div>
       <div className={styles.inner}>
         <div className={styles.cols}>
           <div>
@@ -62,7 +68,7 @@ export default function Footer() {
         <div className={styles.bottom}>
           <span className={styles.copy}>© {year} Techno Vikings Inc.</span>
           <span className={styles.tagline}>
-            <span aria-hidden="true">ᛉ</span> Forge · Ship · Rank
+            <FooterRune /> Forge · Ship · Rank
           </span>
           <span className={styles.legal}>
             <Link href="/privacy">Privacy</Link>
