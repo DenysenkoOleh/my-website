@@ -27,7 +27,7 @@ export default function SplitHeading({
           <span
             key={i}
             style={{ display: 'inline-block', marginRight: '0.25em' }}
-            className={accentWords.includes(word.replace(/[.,]/g, '')) ? 'tv-accent' : undefined}
+            className={accentWords.map(w => w.replace(/[.,]/g, '')).includes(word.replace(/[.,]/g, '')) ? 'tv-accent' : undefined}
           >
             {word}
           </span>
@@ -42,7 +42,7 @@ export default function SplitHeading({
         <motion.span
           key={i}
           style={{ display: 'inline-block', marginRight: '0.25em' }}
-          className={accentWords.includes(word.replace(/[.,]/g, '')) ? 'tv-accent' : undefined}
+          className={accentWords.map(w => w.replace(/[.,]/g, '')).includes(word.replace(/[.,]/g, '')) ? 'tv-accent' : undefined}
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
