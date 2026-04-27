@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { spaceGrotesk, inter, jetbrainsMono } from '@/lib/fonts'
 import '@/styles/globals.css'
+import TechnoVikingIntro from '@/components/ui/TechnoVikingIntro'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -123,6 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <TechnoVikingIntro />
         {children}
       </body>
     </html>
