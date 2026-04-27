@@ -64,8 +64,8 @@ export default function TechnoVikingIntro() {
               objectFit: 'contain',
               /* grayscale → high contrast → invert (white bg → black) → subtle green tint */
               filter: 'grayscale(1) contrast(2) invert(1) sepia(1) hue-rotate(100deg) saturate(3) brightness(1.3)',
-              /* screen: now-black background becomes transparent, figure stays bright */
               mixBlendMode: 'screen',
+              clipPath: 'inset(0 0 12% 0)',
             }}
           />
           <span style={{
