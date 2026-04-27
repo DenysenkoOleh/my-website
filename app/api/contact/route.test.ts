@@ -34,13 +34,15 @@ describe('POST /api/contact', () => {
     expect(res.status).toBe(400)
   })
 
-  it('returns 400 when brief is missing', async () => {
+  it('returns 200 when brief is omitted (optional field)', async () => {
     const req = new NextRequest('http://localhost/api/contact', {
       method: 'POST',
       body: JSON.stringify({ name: 'Oleh', email: 'test@test.com' }),
     })
     const res = await POST(req)
-    expect(res.status).toBe(400)
+    expect(res.status).toBe(200)
+    const body = await res.json()
+    expect(body).toEqual({ ok: true, name: 'Oleh' })
   })
 
   it('returns { ok: true, name } on success', async () => {

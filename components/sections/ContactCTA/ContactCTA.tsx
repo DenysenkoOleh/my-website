@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
-import RevealOnScroll from '@/components/ui/RevealOnScroll'
+import AnimateInView from '@/components/ui/AnimateInView'
 import SplitHeading from '@/components/ui/SplitHeading'
 import styles from './ContactCTA.module.css'
 
@@ -66,7 +66,7 @@ export default function ContactCTA() {
           </div>
         ) : (
           <>
-            <RevealOnScroll>
+            <AnimateInView>
               <p className={styles.eyebrow}>Ready when you are</p>
               <SplitHeading
                 id="contact-heading"
@@ -79,7 +79,7 @@ export default function ContactCTA() {
                 Tell us a little about your project. We&apos;ll reply within one business day
                 with a short plan or a direct line to a partner.
               </p>
-            </RevealOnScroll>
+            </AnimateInView>
 
             <form onSubmit={handleSubmit} className={styles.form} noValidate>
               <div className={styles.row}>
