@@ -14,14 +14,16 @@ function CountUp({ to, duration = 1.2 }: { to: number; duration?: number }) {
     if (!inView) return
     if (prefersReduced) { setCount(to); return }
     let start: number | null = null
+    let rafId: number
     const step = (ts: number) => {
       if (!start) start = ts
       const progress = Math.min((ts - start) / (duration * 1000), 1)
       setCount(Math.floor(progress * to))
-      if (progress < 1) requestAnimationFrame(step)
+      if (progress < 1) rafId = requestAnimationFrame(step)
       else setCount(to)
     }
-    requestAnimationFrame(step)
+    rafId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(rafId)
   }, [inView, to, duration, prefersReduced])
 
   return <span ref={ref}>{count}</span>
