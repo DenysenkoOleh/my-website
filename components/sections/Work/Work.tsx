@@ -1,6 +1,7 @@
 import SectionLabel from '@/components/ui/SectionLabel'
 import WorkTile from './WorkTile'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
+import SplitHeading from '@/components/ui/SplitHeading'
 import type { WorkItem } from '@/lib/sanity'
 import styles from './Work.module.css'
 
@@ -16,10 +17,13 @@ export default function Work({ items }: WorkProps) {
     <section id="work" className={styles.section} aria-labelledby="work-heading">
       <div className={styles.inner}>
         <SectionLabel num="03" label="Selected Work" context="2025—2026" />
-        <h2 id="work-heading" className={styles.heading}>
-          Sites our clients actually{' '}
-          <span className="tv-accent">brag about</span>.
-        </h2>
+        <SplitHeading
+          id="work-heading"
+          className={styles.heading}
+          accentWords={['brag']}
+        >
+          Sites our clients actually brag about.
+        </SplitHeading>
         <div className={styles.grid}>
           <RevealOnScroll>
             {featured && <WorkTile item={featured} />}

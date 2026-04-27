@@ -4,6 +4,7 @@ import { useState } from 'react'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
+import SplitHeading from '@/components/ui/SplitHeading'
 import styles from './ContactCTA.module.css'
 
 interface FormState {
@@ -57,10 +58,13 @@ export default function ContactCTA() {
           <>
             <RevealOnScroll>
               <p className={styles.eyebrow}>Ready when you are</p>
-              <h2 id="contact-heading" className={styles.heading}>
-                Let&apos;s build something worth{' '}
-                <span className="tv-accent">sharing</span>.
-              </h2>
+              <SplitHeading
+                id="contact-heading"
+                className={styles.heading}
+                accentWords={['sharing.']}
+              >
+                Let's build something worth sharing.
+              </SplitHeading>
               <p className={styles.lead}>
                 Tell us a little about your project. We&apos;ll reply within one business day
                 with a short plan or a direct line to a partner.

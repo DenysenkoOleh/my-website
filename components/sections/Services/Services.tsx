@@ -1,6 +1,7 @@
 import SectionLabel from '@/components/ui/SectionLabel'
 import Card from '@/components/ui/Card'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
+import SplitHeading from '@/components/ui/SplitHeading'
 import styles from './Services.module.css'
 
 const SERVICES = [
@@ -43,10 +44,13 @@ export default function Services() {
     <section id="services" className={styles.section} aria-labelledby="services-heading">
       <div className={styles.inner}>
         <SectionLabel num="02" label="Services" context="Four pillars" />
-        <h2 id="services-heading" className={styles.heading}>
-          Everything you need to{' '}
-          <span className="tv-accent">ship sharper</span>.
-        </h2>
+        <SplitHeading
+          id="services-heading"
+          className={styles.heading}
+          accentWords={['sharper.']}
+        >
+          Everything you need to ship sharper.
+        </SplitHeading>
         <div className={styles.grid}>
           {SERVICES.map((s, i) => (
             <RevealOnScroll key={s.title} delay={i * 0.1}>

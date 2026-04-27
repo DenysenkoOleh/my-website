@@ -1,6 +1,7 @@
 import SectionLabel from '@/components/ui/SectionLabel'
 import RuneMedallion from '@/components/ui/RuneMedallion'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
+import SplitHeading from '@/components/ui/SplitHeading'
 import styles from './Process.module.css'
 
 const STEPS = [
@@ -15,10 +16,13 @@ export default function Process() {
     <section id="process" className={styles.section} aria-labelledby="process-heading">
       <div className={styles.inner}>
         <SectionLabel num="04" label="Process" context="From signal to harvest" />
-        <h2 id="process-heading" className={styles.heading}>
-          A calm, deliberate path to{' '}
-          <span className="tv-accent">launch</span>.
-        </h2>
+        <SplitHeading
+          id="process-heading"
+          className={styles.heading}
+          accentWords={['launch.']}
+        >
+          A calm, deliberate path to launch.
+        </SplitHeading>
         <div className={styles.ribbon}>
           {STEPS.map((step, i) => (
             <RevealOnScroll key={step.title} delay={i * 0.12} className={styles.step}>
