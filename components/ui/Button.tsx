@@ -39,8 +39,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       const dy = e.clientY - cy
       const dist = Math.sqrt(dx * dx + dy * dy)
       if (dist < 100) {
-        x.set(dx * 0.25)
-        y.set(dy * 0.25)
+        x.set(Math.max(-12, Math.min(12, dx * 0.25)))
+        y.set(Math.max(-12, Math.min(12, dy * 0.25)))
       }
     }
 
