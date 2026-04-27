@@ -127,3 +127,7 @@
   transition: transform var(--dur-slow) var(--ease-out);
   font-size: 13px;
 }
+
+.clickable {
+  cursor: pointer;
+}
