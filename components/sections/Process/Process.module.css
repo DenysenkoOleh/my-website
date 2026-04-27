@@ -33,6 +33,13 @@
   right: 10%;
   height: 1px;
   background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s 0.3s ease-in-out;
+}
+
+.ribbonVisible::before {
+  transform: scaleX(1);
 }
 
 .step {
