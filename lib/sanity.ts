@@ -19,7 +19,8 @@ export interface WorkItem {
   sortOrder: number
   url?: string
   image?: {
-    asset: { _ref: string }
+    _type: 'image'
+    asset: { _type: 'reference'; _ref: string }
     hotspot?: { x: number; y: number }
   }
 }
