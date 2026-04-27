@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import Link from 'next/link'
 import styles from './Card.module.css'
 
 const IS_COARSE_POINTER =
@@ -14,9 +15,10 @@ interface CardProps {
   title: string
   description: string
   tags: string[]
+  href?: string
 }
 
-export default function Card({ index, total, rune, title, description, tags }: CardProps) {
+export default function Card({ index, total, rune, title, description, tags, href }: CardProps) {
   const ref = useRef<HTMLDivElement>(null)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -39,7 +41,7 @@ export default function Card({ index, total, rune, title, description, tags }: C
   const idx = String(index).padStart(2, '0')
   const tot = String(total).padStart(2, '0')
 
-  return (
+  const card = (
     <>
       {/* Per-element perspective via Framer Motion's transformPerspective alias */}
       <motion.div
@@ -66,4 +68,10 @@ export default function Card({ index, total, rune, title, description, tags }: C
       </motion.div>
     </>
   )
+
+  if (href) {
+    return <Link href={href} style={{ textDecoration: 'none', display: 'block' }}>{card}</Link>
+  }
+
+  return card
 }

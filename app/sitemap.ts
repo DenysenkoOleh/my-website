@@ -14,6 +14,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: BASE_URL, lastModified: new Date() },
     { url: `${BASE_URL}/journal`, lastModified: posts[0] ? new Date(posts[0].publishedAt) : new Date() },
+    { url: `${BASE_URL}/services/modern-redesigns`, lastModified: new Date() },
+    { url: `${BASE_URL}/services/seo-engineered-dev`, lastModified: new Date() },
+    { url: `${BASE_URL}/services/ai-chatbots`, lastModified: new Date() },
+    { url: `${BASE_URL}/services/brand-identity`, lastModified: new Date() },
     ...postEntries,
   ]
 }

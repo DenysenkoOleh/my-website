@@ -3,7 +3,12 @@ import Logo from '@/components/ui/Logo'
 import FooterRune from '@/components/ui/FooterRune'
 import styles from './Footer.module.css'
 
-const SERVICES = ['Modern Redesigns', 'SEO-Engineered Dev', 'AI Chatbots', 'Brand & Identity']
+const SERVICES = [
+  { label: 'Modern Redesigns', href: '/services/modern-redesigns' },
+  { label: 'SEO-Engineered Dev', href: '/services/seo-engineered-dev' },
+  { label: 'AI Chatbots', href: '/services/ai-chatbots' },
+  { label: 'Brand & Identity', href: '/services/brand-identity' },
+]
 const COMPANY = ['About', 'Process', 'Journal', 'Work']
 
 export default function Footer() {
@@ -29,8 +34,8 @@ export default function Footer() {
             <span className={styles.colLabel}>Services</span>
             <ul className={styles.links}>
               {SERVICES.map((s) => (
-                <li key={s}>
-                  <Link href="#services" className={styles.link}>{s}</Link>
+                <li key={s.label}>
+                  <Link href={s.href} className={styles.link}>{s.label}</Link>
                 </li>
               ))}
             </ul>

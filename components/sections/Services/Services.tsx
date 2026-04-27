@@ -9,33 +9,33 @@ const SERVICES = [
     index: 1,
     rune: 'ᛃ',
     title: 'Modern Redesigns',
-    description:
-      'Transform outdated sites into fast, conversion-ready platforms with polished UX and purposeful motion.',
+    description: 'Transform outdated sites into fast, conversion-ready platforms with polished UX and purposeful motion.',
     tags: ['Design', 'UX', 'Motion'],
+    href: '/services/modern-redesigns',
   },
   {
     index: 2,
     rune: 'ᛏ',
     title: 'SEO-Engineered Dev',
-    description:
-      'Next.js builds wired for Core Web Vitals, structured data, and organic growth from day one.',
+    description: 'Next.js builds wired for Core Web Vitals, structured data, and organic growth from day one.',
     tags: ['Next.js', 'Schema', 'CWV'],
+    href: '/services/seo-engineered-dev',
   },
   {
     index: 3,
     rune: 'ᚨ',
     title: 'AI Chatbots',
-    description:
-      'LLM-powered assistants trained on your content — from RAG pipelines to full platform integrations.',
+    description: 'LLM-powered assistants trained on your content — from RAG pipelines to full platform integrations.',
     tags: ['LLM', 'RAG', 'Integrations'],
+    href: '/services/ai-chatbots',
   },
   {
     index: 4,
     rune: 'ᛞ',
     title: 'Brand & Identity',
-    description:
-      'Visual systems, token-based design languages, and guidelines that scale across every touchpoint.',
+    description: 'Visual systems, token-based design languages, and guidelines that scale across every touchpoint.',
     tags: ['Identity', 'Tokens', 'Guidelines'],
+    href: '/services/brand-identity',
   },
 ]
 
