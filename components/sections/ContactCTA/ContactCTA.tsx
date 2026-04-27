@@ -121,7 +121,7 @@ export default function ContactCTA() {
                   className={styles.textarea}
                   value={form.brief}
                   onChange={handleChange}
-                  placeholder="Tell us about your project — what it is, where it lives, what needs to change."
+                  placeholder="Tell us about your project. What it is, where it lives, what needs to change."
                 />
               </div>
 

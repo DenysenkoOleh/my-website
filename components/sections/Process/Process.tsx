@@ -5,7 +5,6 @@ import { useInView } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
 import RuneMedallion from '@/components/ui/RuneMedallion'
 import AnimateInView from '@/components/ui/AnimateInView'
-import SplitHeading from '@/components/ui/SplitHeading'
 import styles from './Process.module.css'
 
 const STEPS = [
@@ -23,13 +22,9 @@ export default function Process() {
     <section id="process" className={styles.section} aria-labelledby="process-heading">
       <div className={styles.inner}>
         <SectionLabel num="04" label="Process" context="From signal to harvest" />
-        <SplitHeading
-          id="process-heading"
-          className={styles.heading}
-          accentWords={['launch.']}
-        >
-          A calm, deliberate path to launch.
-        </SplitHeading>
+        <h2 id="process-heading" className={styles.heading}>
+          A calm, deliberate path to <span className="tv-accent">launch.</span>
+        </h2>
         <div
           ref={ribbonRef}
           className={[styles.ribbon, inView ? styles.ribbonVisible : ''].join(' ')}

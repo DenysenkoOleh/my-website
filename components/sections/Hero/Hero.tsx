@@ -29,7 +29,7 @@ export default function Hero() {
             {' '}Accepting Q3 projects
           </span>
           <span aria-hidden="true">|</span>
-          <span>Canada<span className={styles.terminalCursor} aria-hidden="true">_</span></span>
+          <span>Worldwide · Vernon, BC<span className={styles.terminalCursor} aria-hidden="true">_</span></span>
         </motion.p>
 
         <motion.p
@@ -50,8 +50,8 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: d(1.6) }}
           >
-            We turn outdated websites into fast, conversion-ready platforms — built with
-            Next.js, engineered for search, and shipped with craft.
+            We rebuild outdated websites from the ground up. Fast Next.js builds,
+            wired for search, shipped with craft. Based in Vernon, BC. Working worldwide.
           </motion.p>
           <motion.div
             className={styles.ctaGroup}

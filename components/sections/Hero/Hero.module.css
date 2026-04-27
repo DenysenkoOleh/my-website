@@ -1,11 +1,10 @@
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: calc(64px + var(--sp-8)) var(--sp-6) var(--sp-10);
+  justify-content: flex-start;
+  padding: calc(64px + var(--sp-6)) var(--sp-6) var(--sp-8);
 }
 
 /* Radial glow blobs */

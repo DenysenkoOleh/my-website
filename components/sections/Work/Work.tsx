@@ -5,13 +5,20 @@ import SplitHeading from '@/components/ui/SplitHeading'
 import type { WorkItem } from '@/lib/sanity'
 import styles from './Work.module.css'
 
+const FALLBACK: WorkItem[] = [
+  { _id: 'cleangecko', title: 'The Clean Gecko', slug: { current: 'cleangecko' }, year: 2025, category: 'Full redesign', stat: '$2,500 CAD', accentColor: 'rune', featured: true, sortOrder: 0, url: 'https://thecleangecko.com' },
+  { _id: 'turbomax', title: 'Turbomax 100', slug: { current: 'turbomax' }, year: 2025, category: 'E-commerce + SEO', stat: '3x organic traffic', accentColor: 'ember', featured: false, sortOrder: 1, url: 'https://turbomax100.com' },
+  { _id: 'pochut', title: 'Pochut-Chut', slug: { current: 'pochut' }, year: 2025, category: 'NGO platform', stat: '200+ queries/day', accentColor: 'electric', featured: false, sortOrder: 2, url: 'https://pochut-chut.org' },
+]
+
 interface WorkProps {
   items: WorkItem[]
 }
 
 export default function Work({ items }: WorkProps) {
-  const featured = items.find((i) => i.featured)
-  const secondary = items.filter((i) => !i.featured).slice(0, 2)
+  const source = items.length > 0 ? items : FALLBACK
+  const featured = source.find((i) => i.featured)
+  const secondary = source.filter((i) => !i.featured).slice(0, 2)
 
   return (
     <section id="work" className={styles.section} aria-labelledby="work-heading">

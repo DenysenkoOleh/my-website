@@ -33,7 +33,7 @@ const TRUST = [
   { numericValue: 16, suffix: ' yr', sub: 'Combined craft', isCount: true },
   { display: 'Boutique', sub: 'Studio practice', isCount: false },
   { display: 'Next.js', sub: 'App Router stack', isCount: false },
-  { display: 'Vernon, BC', sub: 'Canada', isCount: false },
+  { display: 'Worldwide', sub: 'Based in Vernon, BC', isCount: false },
 ]
 
 export default function HeroTrustBar() {

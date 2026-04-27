@@ -25,7 +25,7 @@ const SERVICES = [
     index: 3,
     rune: 'ᚨ',
     title: 'AI Chatbots',
-    description: 'LLM-powered assistants trained on your content — from RAG pipelines to full platform integrations.',
+    description: 'LLM-powered assistants trained on your content. From RAG pipelines to full platform integrations.',
     tags: ['LLM', 'RAG', 'Integrations'],
     href: '/services/ai-chatbots',
   },
