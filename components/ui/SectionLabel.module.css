@@ -6,7 +6,7 @@
   font-size: var(--fs-xs);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  margin-bottom: var(--sp-7);
+  margin-bottom: var(--sp-5);
 }
 
 .num {

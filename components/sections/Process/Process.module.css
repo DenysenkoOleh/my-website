@@ -1,5 +1,5 @@
 .section {
-  padding: var(--sp-12) var(--sp-6);
+  padding: var(--sp-10) var(--sp-6);
   background: var(--bg);
 }
 
@@ -9,7 +9,7 @@
 }
 
 .heading {
-  font-size: var(--fs-3xl);
+  font-size: clamp(36px, 4vw, 52px);
   font-weight: var(--fw-medium);
   letter-spacing: var(--tracking-tight);
   line-height: var(--lh-snug);
@@ -28,7 +28,7 @@
 .ribbon::before {
   content: '';
   position: absolute;
-  top: 44px;
+  top: 40px;
   left: 10%;
   right: 10%;
   height: 1px;
@@ -60,11 +60,16 @@
 .pill {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.10em;
   color: var(--accent);
-  background: var(--accent-wash);
-  border-radius: var(--r-pill);
-  padding: 3px 10px;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
+.pill::before {
+  content: '// ';
+  opacity: 0.6;
 }
 
 @media (max-width: 767px) {
