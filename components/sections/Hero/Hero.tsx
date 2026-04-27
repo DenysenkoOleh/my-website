@@ -1,12 +1,10 @@
-import Button from '@/components/ui/Button'
-import styles from './Hero.module.css'
+'use client'
 
-const TRUST = [
-  { num: '16 yr', sub: 'Combined craft' },
-  { num: 'Boutique', sub: 'Studio practice' },
-  { num: 'Next.js', sub: 'App Router stack' },
-  { num: 'Vernon, BC', sub: 'Canada' },
-]
+import { motion } from 'framer-motion'
+import Button from '@/components/ui/Button'
+import HeroHeading from './HeroHeading'
+import HeroTrustBar from './HeroTrustBar'
+import styles from './Hero.module.css'
 
 export default function Hero() {
   return (
@@ -15,46 +13,57 @@ export default function Hero() {
       <div className={styles.glowEmber} aria-hidden="true" />
 
       <div className={styles.inner}>
-        <p className={styles.metaRow}>
+        <motion.p
+          className={styles.metaRow}
+          initial={{ clipPath: 'inset(0 100% 0 0)' }}
+          animate={{ clipPath: 'inset(0 0% 0 0)' }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+        >
           <span>TV · 2026 / R.07</span>
           <span aria-hidden="true">|</span>
-          <span>
+          <span className={styles.pulseDotWrapper} data-tooltip="Currently accepting new clients">
             <span className={styles.pulseDot} aria-hidden="true" />
             {' '}Accepting Q3 projects
           </span>
           <span aria-hidden="true">|</span>
-          <span>Canada</span>
-        </p>
+          <span>Canada<span className={styles.terminalCursor} aria-hidden="true">_</span></span>
+        </motion.p>
 
-        <p className={styles.eyebrow}>Web, forged to ship</p>
+        <motion.p
+          className={styles.eyebrow}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+        >
+          Web, forged to ship
+        </motion.p>
 
-        <h1 id="hero-heading" className={styles.h1}>
-          Build websites that{' '}
-          <span className="tv-accent">rank</span>
-          {', '}convert, and stand the test.
-        </h1>
+        <HeroHeading id="hero-heading" />
 
         <div className={styles.leadRow}>
-          <p className={styles.lead}>
+          <motion.p
+            className={styles.lead}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 1.6 }}
+          >
             We turn outdated websites into fast, conversion-ready platforms — built with
             Next.js, engineered for search, and shipped with craft.
-          </p>
-          <div className={styles.ctaGroup}>
-            <Button href="#contact" variant="primary">Start a project</Button>
+          </motion.p>
+          <motion.div
+            className={styles.ctaGroup}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 1.8 }}
+          >
+            <Button href="#contact" variant="primary" hoverText="Let's talk">Start a project</Button>
             <Button href="#work" variant="ghost">View our work</Button>
-          </div>
+          </motion.div>
         </div>
 
         <div className={styles.divider} />
 
-        <div className={styles.trustBar} role="list" aria-label="Key credentials">
-          {TRUST.map(({ num, sub }) => (
-            <div key={sub} className={styles.trustCell} role="listitem">
-              <div className={styles.trustNum}>{num}</div>
-              <div className={styles.trustSub}>{sub}</div>
-            </div>
-          ))}
-        </div>
+        <HeroTrustBar />
       </div>
     </section>
   )
