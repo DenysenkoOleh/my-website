@@ -1,6 +1,6 @@
 import SectionLabel from '@/components/ui/SectionLabel'
 import WorkTile from './WorkTile'
-import RevealOnScroll from '@/components/ui/RevealOnScroll'
+import AnimateInView from '@/components/ui/AnimateInView'
 import SplitHeading from '@/components/ui/SplitHeading'
 import type { WorkItem } from '@/lib/sanity'
 import styles from './Work.module.css'
@@ -24,15 +24,15 @@ export default function Work({ items }: WorkProps) {
         >
           Sites our clients actually brag about.
         </SplitHeading>
-        <div className={styles.grid}>
-          <RevealOnScroll>
+        <div className={styles.grid} style={{ perspective: '1000px' }}>
+          <AnimateInView variant="tilt">
             {featured && <WorkTile item={featured} />}
-          </RevealOnScroll>
+          </AnimateInView>
           <div className={styles.stacked}>
             {secondary.map((item, i) => (
-              <RevealOnScroll key={item._id} delay={0.15 + i * 0.1}>
+              <AnimateInView key={item._id} delay={0.15 + i * 0.06} variant="tilt">
                 <WorkTile item={item} />
-              </RevealOnScroll>
+              </AnimateInView>
             ))}
           </div>
         </div>

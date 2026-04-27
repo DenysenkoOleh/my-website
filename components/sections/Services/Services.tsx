@@ -1,6 +1,6 @@
 import SectionLabel from '@/components/ui/SectionLabel'
 import Card from '@/components/ui/Card'
-import RevealOnScroll from '@/components/ui/RevealOnScroll'
+import AnimateInView from '@/components/ui/AnimateInView'
 import SplitHeading from '@/components/ui/SplitHeading'
 import styles from './Services.module.css'
 
@@ -53,9 +53,9 @@ export default function Services() {
         </SplitHeading>
         <div className={styles.grid}>
           {SERVICES.map((s, i) => (
-            <RevealOnScroll key={s.title} delay={i * 0.1}>
+            <AnimateInView key={s.title} delay={i * 0.06}>
               <Card {...s} total={4} />
-            </RevealOnScroll>
+            </AnimateInView>
           ))}
         </div>
       </div>
