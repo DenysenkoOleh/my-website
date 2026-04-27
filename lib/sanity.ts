@@ -17,6 +17,11 @@ export interface WorkItem {
   accentColor: 'rune' | 'ember' | 'electric'
   featured: boolean
   sortOrder: number
+  url?: string
+  image?: {
+    asset: { _ref: string }
+    hotspot?: { x: number; y: number }
+  }
 }
 
 export interface JournalPost {

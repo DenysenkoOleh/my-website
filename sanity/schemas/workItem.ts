@@ -20,6 +20,13 @@ export const workItem = defineType({
     }),
     defineField({ name: 'featured', title: 'Featured (large 16:9 tile)', type: 'boolean', initialValue: false }),
     defineField({ name: 'sortOrder', title: 'Sort Order', type: 'number', initialValue: 0 }),
+    defineField({ name: 'url', title: 'Live Site URL', type: 'url' }),
+    defineField({
+      name: 'image',
+      title: 'Screenshot',
+      type: 'image',
+      options: { hotspot: true },
+    }),
   ],
   preview: {
     select: { title: 'title', subtitle: 'category' },
