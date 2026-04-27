@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion, type Transition } from 'framer-motion'
 import styles from './SectionLabel.module.css'
 
 interface SectionLabelProps {
@@ -10,6 +10,17 @@ interface SectionLabelProps {
 }
 
 export default function SectionLabel({ num, label, context }: SectionLabelProps) {
+  const prefersReduced = useReducedMotion()
+
+  const lineMotionProps = prefersReduced
+    ? {}
+    : {
+        initial: { pathLength: 0 },
+        whileInView: { pathLength: 1 },
+        viewport: { once: true, margin: '-60px' },
+        transition: { duration: 0.8, ease: 'easeInOut', delay: 0.2 } satisfies Transition,
+      }
+
   return (
     <div className={styles.label}>
       <span className={styles.num}>{num}</span>
@@ -24,14 +35,12 @@ export default function SectionLabel({ num, label, context }: SectionLabelProps)
         fill="none"
         aria-hidden="true"
       >
-        <motion.line
-          x1="0" y1="0.5" x2="48" y2="0.5"
+        <motion.path
+          d="M0 0.5 L48 0.5"
           stroke="var(--border)"
           strokeWidth="1"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.8, ease: 'easeInOut', delay: 0.2 }}
+          strokeLinecap="butt"
+          {...lineMotionProps}
         />
       </svg>
       <span className={styles.ctx}>{context}</span>
