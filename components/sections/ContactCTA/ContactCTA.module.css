@@ -114,11 +114,6 @@
   min-height: 100px;
 }
 
-.input:focus,
-.textarea:focus {
-  border-bottom-color: var(--accent);
-  box-shadow: 0 1px 0 0 rgba(124, 255, 178, 0.4);
-}
 
 .input::placeholder,
 .textarea::placeholder {
