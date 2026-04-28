@@ -39,9 +39,43 @@
   max-width: var(--container);
   margin: 0 auto;
   width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "meta    visual"
+    "eyebrow visual"
+    "h1      visual"
+    "lead    visual"
+    "divider divider"
+    "trust   trust";
+  gap: 0 var(--sp-8);
+  align-items: start;
+}
+
+.visual {
+  grid-area: visual;
+  align-self: center;
+  width: 300px;
+  height: 300px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .visual { display: none; }
+  .inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "meta"
+      "eyebrow"
+      "h1"
+      "lead"
+      "divider"
+      "trust";
+  }
 }
 
 .metaRow {
+  grid-area: meta;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   letter-spacing: var(--tracking-widest);
@@ -117,6 +151,7 @@
 }
 
 .eyebrow {
+  grid-area: eyebrow;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   letter-spacing: var(--tracking-widest);
@@ -127,20 +162,22 @@
 }
 
 .h1 {
-  font-size: clamp(64px, 8vw, 120px);
+  grid-area: h1;
+  font-size: clamp(44px, 5.5vw, 80px);
   font-weight: var(--fw-medium);
   letter-spacing: -0.04em;
-  line-height: 0.92;
-  margin-bottom: var(--sp-8);
-  max-width: 900px;
+  line-height: 0.95;
+  margin-bottom: var(--sp-7);
+  max-width: 600px;
 }
 
 .leadRow {
+  grid-area: lead;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--sp-8);
-  margin-bottom: var(--sp-10);
+  flex-direction: column;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-8);
+  align-items: flex-start;
 }
 
 .lead {
@@ -157,12 +194,15 @@
 }
 
 .divider {
+  grid-area: divider;
   height: 1px;
   background: var(--border-strong);
   margin-bottom: var(--sp-7);
+  margin-top: var(--sp-2);
 }
 
 .trustBar {
+  grid-area: trust;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }

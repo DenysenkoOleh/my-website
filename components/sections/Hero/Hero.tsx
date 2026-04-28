@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import Button from '@/components/ui/Button'
 import HeroHeading from './HeroHeading'
 import HeroTrustBar from './HeroTrustBar'
+import HeroVisual from './HeroVisual'
 import styles from './Hero.module.css'
 
 export default function Hero() {
@@ -43,6 +44,8 @@ export default function Hero() {
 
         <HeroHeading id="hero-heading" />
 
+        <div className={styles.visual}><HeroVisual /></div>
+
         <div className={styles.leadRow}>
           <motion.p
             className={styles.lead}
@@ -51,7 +54,7 @@ export default function Hero() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: d(1.6) }}
           >
             We rebuild outdated websites from the ground up. Fast Next.js builds,
-            wired for search, shipped with craft. Based in Vernon, BC. Working worldwide.
+            wired for search, shipped with craft. Worldwide.
           </motion.p>
           <motion.div
             className={styles.ctaGroup}

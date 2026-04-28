@@ -1,23 +1,43 @@
+.tileWrapper {
+  cursor: pointer;
+  border-radius: var(--r-sm);
+}
+
+.flipper {
+  position: relative;
+  transform-style: preserve-3d;
+  width: 100%;
+}
+
+.face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tv-ink-2);
+  border: 1px solid var(--border);
+}
+
 .tile {
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition:
-    transform var(--dur-slow) var(--ease-out),
-    border-color var(--dur-slow) var(--ease-out),
-    box-shadow var(--dur-slow) var(--ease-out);
+  transition: border-color var(--dur-slow) var(--ease-out);
 }
 
-.tile:hover {
-  transform: translateY(-3px);
+.tileWrapper:hover .tile {
   border-color: var(--accent);
-  box-shadow: var(--shadow-lg);
-}
-
-.tile:hover .arrow {
-  transform: translate(4px, -4px);
 }
 
 /* Procedural HUD artwork */
@@ -25,9 +45,10 @@
   position: relative;
   background: var(--tv-black);
   overflow: hidden;
+  aspect-ratio: 4 / 3;
 }
 
-/* Dark integration overlay — dims the screenshot and blends with site palette */
+/* Dark integration overlay */
 .art::after {
   content: '';
   position: absolute;
@@ -35,14 +56,6 @@
   background: rgba(10, 10, 11, 0.55);
   pointer-events: none;
   z-index: 1;
-}
-
-.art.featured {
-  aspect-ratio: 16 / 9;
-}
-
-.art.stacked {
-  aspect-ratio: 4 / 3;
 }
 
 /* Color glow */
@@ -108,11 +121,11 @@
   right: 0;
   padding: var(--sp-4) var(--sp-5) var(--sp-5);
   background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
-  z-index: 4;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--sp-3);
+  z-index: 4;
 }
 
 .category {
@@ -141,6 +154,101 @@
   font-size: 13px;
 }
 
-.clickable {
-  cursor: pointer;
+/* Flip hint */
+.flipHint {
+  position: absolute;
+  bottom: var(--sp-4);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  white-space: nowrap;
+  z-index: 4;
+  pointer-events: none;
 }
+
+/* Back face */
+.backGlow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.backGlow.rune    { background: radial-gradient(circle at 50% 50%, var(--tv-rune), transparent 65%); }
+.backGlow.ember   { background: radial-gradient(circle at 50% 50%, var(--tv-ember), transparent 65%); }
+.backGlow.electric{ background: radial-gradient(circle at 50% 50%, var(--tv-electric), transparent 65%); }
+
+.backContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+}
+
+.backRune {
+  font-size: 40px;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(124,255,178,0.5);
+  line-height: 1;
+}
+
+.backTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.backMeta {
+  display: flex;
+  gap: var(--sp-4);
+}
+
+.backMetaItem {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.backStat {
+  font-family: var(--font-mono);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+}
+
+.backStat.rune    { color: var(--tv-rune); }
+.backStat.ember   { color: var(--tv-ember); }
+.backStat.electric{ color: var(--tv-electric); }
+
+.backLink {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--r-pill);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.backLink:hover {
+  background: var(--accent);
+  color: var(--fg-inverse);
+}
+
+.clickable { cursor: pointer; }
