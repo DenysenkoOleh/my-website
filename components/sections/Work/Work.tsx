@@ -18,8 +18,11 @@ interface WorkProps {
 
 export default function Work({ items }: WorkProps) {
   const source = items.length > 0 ? items : FALLBACK
-  const featured = source.find((i) => i.featured)
-  const secondary = source.filter((i) => !i.featured).slice(0, 3)
+  const bySlug = Object.fromEntries(source.map((i) => [i.slug.current, i]))
+  const gecko   = bySlug['cleangecko']
+  const esko    = bySlug['esko']
+  const turbomax = bySlug['turbomax']
+  const pochut  = bySlug['pochut']
 
   return (
     <section id="work" className={styles.section} aria-labelledby="work-heading">
@@ -33,15 +36,31 @@ export default function Work({ items }: WorkProps) {
           Sites our clients actually brag about.
         </SplitHeading>
         <div className={styles.grid} style={{ perspective: '1000px' }}>
-          <AnimateInView variant="tilt">
-            {featured && <WorkTile item={featured} />}
-          </AnimateInView>
+          {/* Left column: gecko (featured) + esko */}
           <div className={styles.stacked}>
-            {secondary.map((item, i) => (
-              <AnimateInView key={item._id} delay={0.15 + i * 0.06} variant="tilt">
-                <WorkTile item={item} />
+            {gecko && (
+              <AnimateInView variant="tilt" delay={0}>
+                <WorkTile item={gecko} />
               </AnimateInView>
-            ))}
+            )}
+            {esko && (
+              <AnimateInView variant="tilt" delay={0.1}>
+                <WorkTile item={esko} />
+              </AnimateInView>
+            )}
+          </div>
+          {/* Right column: turbomax + pochut */}
+          <div className={styles.stacked}>
+            {turbomax && (
+              <AnimateInView variant="tilt" delay={0.15}>
+                <WorkTile item={turbomax} />
+              </AnimateInView>
+            )}
+            {pochut && (
+              <AnimateInView variant="tilt" delay={0.21}>
+                <WorkTile item={pochut} />
+              </AnimateInView>
+            )}
           </div>
         </div>
       </div>
