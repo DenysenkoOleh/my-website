@@ -52,6 +52,7 @@ export default function AnimateInView({
       viewport={{ once: true, margin: '-80px' }}
       custom={delay}
       variants={variants}
+      style={variant === 'tilt' ? { transformPerspective: 1000 } : undefined}
     >
       {children}
     </motion.div>

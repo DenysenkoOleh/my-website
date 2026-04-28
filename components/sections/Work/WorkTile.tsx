@@ -11,7 +11,7 @@ const IS_COARSE_POINTER =
 
 const SLUG_TO_IMAGE: Record<string, string> = {
   cleangecko: '/work/cleangecko.jpg',
-  turbomax:   '/work/turbomax.jpg',
+  // turbomax: Cloudflare-protected — uses HUD art instead
   pochut:     '/work/pochut.jpg',
   esko:       '/work/esko.jpg',
 }
